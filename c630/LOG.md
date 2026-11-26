@@ -79,6 +79,10 @@ Newest last. Times are local (EDT).
 
 - 16:48: **Published rc3 build `#12` as a GitHub release**: [`c630-7.4.0-rc3-8dac6df9`](https://github.com/xbill9/linux-arm-adventures/releases/tag/c630-7.4.0-rc3-8dac6df9), a pre-release. It contains `linux-image`, `linux-headers` and `linux-libc-dev` `.deb`s from `make INSTALL_MOD_STRIP=1 bindeb-pkg` in `~/linux` (unmodified torvalds `8dac6df92a2e`), plus the DTB (`d53b6c01623c3bd5…`, unchanged since rc2), the `.config` and `SHA256SUMS`. No firmware. `bindeb-pkg` overrides `KBUILD_BUILD_VERSION` with its package revision (`scripts/package/debian/rules`), so the `.deb`'s image is build `#13`. Only `init/version.o` was recompiled and the image relinked. The DTB, `.config` and all 1785 modules are byte-identical to the running `#12-a60c61b4` install; the `#13` image has not booted. `~/linux/.version` is now 13, so the next `make install` is `#14`. Notes record this boot: `make feedback` exit 0, and one suspend/resume that logged 34 `geni_i2c 884000.i2c: error turning SE resources:-13` (not investigated). Verified with `gh release download` + `sha256sum -c`.
 
+## 2026-11-26
+
+- 12:47: **Hostname changed `debian` → `yoga630`** with `hostnamectl set-hostname yoga630`. The `127.0.1.1` line in `/etc/hosts` was updated to match (otherwise `sudo` stalls resolving the old name). Already-open shells keep the old prompt until a new login. Not yet checked across a reboot.
+
 ## Next
 
 - GRUB test: record the 2.14-4 control result (expected: black at handover; hold power 10 s to get back). Then `sudo c630-menu --once c630-grubtest-2.14-5` and boot a `verbose debug` entry from its menu. Afterwards delete `/boot/efi/EFI/grubtest/` and rerun `c630-menu`.

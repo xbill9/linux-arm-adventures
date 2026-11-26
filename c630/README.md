@@ -1,6 +1,6 @@
 # Lenovo Yoga C630 (81JL, Snapdragon 850)
 
-Debian **sid** (upgraded from trixie on 2026-10-10), default kernel **7.2.9**. Dev machine. Hostname `debian`, network `192.168.0.66` on a USB Ethernet adapter (driver `cdc_ncm`). The rescue system gets `192.168.0.65`.
+Debian **sid** (upgraded from trixie on 2026-10-10), default kernel **7.2.9**. Dev machine. Hostname `yoga630` (was `debian` until 2026-11-26), network `192.168.0.66` on a USB Ethernet adapter (driver `cdc_ncm`). The rescue system gets `192.168.0.65`.
 
 ## Disk layout (UFS)
 
