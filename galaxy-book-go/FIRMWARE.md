@@ -31,7 +31,7 @@ The C630 lesson: one bad firmware file (IPA) reset the SoC on every boot. So not
 3. Modem DSP: up, `ath10k_snoc` reports `WLAN.HL.3.2.2.c10-00767` (2023-02-09), `wlan0` associated with the saved network.
 4. Venus: bind → `qcom-venus-decoder`, `qcom-venus-encoder`.
 5. Zap shader: `msm` stops retrying GPU init within a boot, so it was tested with a **one-time GRUB entry** (`gbgo-fwtest-<kver>`, `firmware_class.path=/usr/lib/firmware-gbgo-test`, via `grub-reboot`). A hang would have fallen back to the default without it. It booted; GPU up.
-6. Then installed for good with [scripts/gbgo-firmware](scripts/gbgo-firmware) (`/usr/local/sbin/`): `install`, `promote` (test → real path, removes the test entry), `rollback`.
+6. Then installed for good with [scripts/gbgo-firmware](https://github.com/xbill9/kernel_vibe_coding/blob/main/arm/galaxy-book-go/scripts/gbgo-firmware) (`/usr/local/sbin/`): `install`, `promote` (test → real path, removes the test entry), `rollback`.
 
 Installed: `/usr/lib/firmware/qcom/sc7180/samsung/galaxy-book-go/{qcdxkmsuc7180,qcmpss7180_nm,qcvss7180,wlanmdsp}.mbn`. Verified across a reboot of the default entry: `running`, no failed units, GPU, venus, `wlan0`.
 
@@ -43,7 +43,7 @@ The modem fetches it from `tqftpserv` (QRTR TFTP). `tqftpserv` also looks in `fi
 
 The modem powers up a few ms after `rmtfs`/`tqftpserv` start. When it asks for `wlanmdsp.mbn` before `tqftpserv` answers, the WLAN start stalls and **the modem's watchdog crashes it after 40 s** (`DOG detects stalled initialization`). The kernel's recovery restarts it, and the second try works: Wi-Fi after ~60 s. Other boots win the race (Wi-Fi at 17 s).
 
-[scripts/gbgo-wifi-kick](scripts/gbgo-wifi-kick) + [system/gbgo-wifi-kick.service](system/gbgo-wifi-kick.service) (`After=rmtfs tqftpserv`): if `wlan0` hasn't appeared 10 s after the services, restart the modem. The restart itself was tested live; **the service has not yet had to fire during a real boot** (the one verified boot won the race and it logged `wlan0 present`).
+[scripts/gbgo-wifi-kick](https://github.com/xbill9/kernel_vibe_coding/blob/main/arm/galaxy-book-go/scripts/gbgo-wifi-kick) + [system/gbgo-wifi-kick.service](https://github.com/xbill9/kernel_vibe_coding/blob/main/arm/galaxy-book-go/system/gbgo-wifi-kick.service) (`After=rmtfs tqftpserv`): if `wlan0` hasn't appeared 10 s after the services, restart the modem. The restart itself was tested live; **the service has not yet had to fire during a real boot** (the one verified boot won the race and it logged `wlan0 present`).
 
 2026-11-14: two faults kept this from working.
 

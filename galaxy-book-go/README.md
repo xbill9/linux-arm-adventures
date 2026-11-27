@@ -1,5 +1,7 @@
 # Samsung Galaxy Book Go
 
+**Scripts moved (2026-11-27):** the scripts, systemd units and the initramfs hook for this machine now live in [xbill9/kernel_vibe_coding, `arm/galaxy-book-go/`](https://github.com/xbill9/kernel_vibe_coding/tree/main/arm/galaxy-book-go). The notes here link to them there.
+
 Snapdragon 7c Gen 2 (**SC7180**, the same SoC as the Acer Aspire 1 and the trogdor Chromebooks; it is *not* SC7280). Models NP340XLA / NP345XLA. Status: **broken and offline** (as of 2026-10-10). Its keyboard misbehaves **under Windows too**.
 
 ## Start here: keyboard broken in Windows too

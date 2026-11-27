@@ -9,7 +9,7 @@ Linux boots this machine with a DTB, so `/sys/firmware/acpi/tables` doesn't exis
 1. `efi-shell-aa64` (trixie, 2025.02) → `/boot/efi/EFI/gbgo-shell/shellaa64.efi`, a marker file next to it, and [efi-shell/startup.nsh](efi-shell/startup.nsh) **at the root of the ESP**.
 2. A GRUB entry `gbgo-efishell` (`chainloader`), booted once with `grub-reboot`.
 3. The script finds the ESP by the marker (it is `fs12`-ish here, behind many FAT partitions on the UFS LUNs), runs `dmem 0xFFF22000 0xDC000 > mem.txt` and resets. About 10 s.
-4. [scripts/acpi-from-dmem.py](scripts/acpi-from-dmem.py) rebuilds the bytes and follows RSDP → XSDT → tables; `iasl -d dsdt.dat`.
+4. [scripts/acpi-from-dmem.py](https://github.com/xbill9/kernel_vibe_coding/blob/main/arm/galaxy-book-go/scripts/acpi-from-dmem.py) rebuilds the bytes and follows RSDP → XSDT → tables; `iasl -d dsdt.dat`.
 
 Every step was first reproduced in QEMU (`qemu-system-aarch64 -M virt` + AAVMF, the Samsung's exact shim, GRUB and shell, plus 12 extra FAT disks). That caught three mistakes before they cost reboots:
 
@@ -37,7 +37,7 @@ Qualcomm's `GIO0` (`QCOM080D`, TLMM) declares the TLMM summary interrupt three t
 
 A `GpioInt` pin number of `0x40·k` (k ≥ 3, beyond the 120 real pins) means **direct-connect interrupt #k**. Pins below 120 are plain TLMM GPIOs. Checked against three known pins: SD card detect `0xC0` → #3 → GPIO 69 (the usual SC7180 card-detect pin), touchpad `TCPD` `0x180` → #6 → GPIO 31 (the DTB's working touchpad IRQ), and the lid: `GIO0` reads it directly as GPIO `0x5D` = 93, and its own interrupt `0x1C0` → #7 → GPIO 93, the same pin both ways.
 
-[scripts/acpi-gpioint.py](scripts/acpi-gpioint.py) lists all of them:
+[scripts/acpi-gpioint.py](https://github.com/xbill9/kernel_vibe_coding/blob/main/arm/galaxy-book-go/scripts/acpi-gpioint.py) lists all of them:
 
 | Device | Pin | → GPIO | Flags |
 |---|---|---|---|
