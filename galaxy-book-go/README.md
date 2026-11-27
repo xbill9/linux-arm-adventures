@@ -52,7 +52,7 @@ Order of attack:
 | Keyboard in Wayland | broken | libinput sees event0 as `tablet_pad`. Workaround: weston x11 backend |
 | Touchpad | not working | |
 | USB-A | works | |
-| USB-C | works only if connected **at boot**, alongside USB-A | |
+| USB-C | chargers and devices also work when plugged in after boot, with `gbgo-usbc-power`; right port USB 3 at 5 Gb/s, left port USB 2 only | scripts and notes: [kernel_vibe_coding `arm/galaxy-book-go/USB-C.md`](https://github.com/xbill9/kernel_vibe_coding/blob/main/arm/galaxy-book-go/USB-C.md) |
 | Wi-Fi | works with Windows firmware (+ pd-mapper) | |
 | Bluetooth | works with a MAC workaround | systemd oneshot `Before=bluetooth.service` running `echo \| btmgmt -i hci0 public-addr <real MAC from Windows ipconfig /all>` |
 | Battery | SBS gauge at `0x0b` on `i2c@890000` (`sbs-battery`, in the default DTB); **charges** with `gbgo-charge.service` relaying the gauge's requests to the BQ25710 charger at `0x09` | See DEBIAN.md "Battery", "Charging" |
