@@ -5,7 +5,7 @@ Running Debian on Windows-on-ARM laptops: what works, what breaks, how to get th
 | Machine | SoC | Status | Notes |
 |---|---|---|---|
 | Lenovo Yoga C630 (81JL) | Snapdragon 850 (SDM850) | Debian sid, kernel 7.2.9, GNOME. GPU accel, audio, Wi-Fi, video decode, BT, battery and USB-C work (IPA blocked) | [c630/](c630/) |
-| Samsung Galaxy Book Go | Snapdragon 7c Gen 2 | Broken and offline; keyboard fails in Windows too. No upstream support (community DTS only) | [galaxy-book-go/](galaxy-book-go/) |
+| Samsung Galaxy Book Go | Snapdragon 7c Gen 2 | Runs Debian with a mainline 7.4-rc kernel and a community device tree (no upstream device tree). Notes and scripts moved to kernel_vibe_coding on 2026-11-30 | [kernel_vibe_coding `arm/galaxy-book-go/`](https://github.com/xbill9/kernel_vibe_coding/tree/main/arm/galaxy-book-go) |
 
 ## Layout
 
@@ -34,17 +34,9 @@ articles/
 setup/
   new-machine.sh              pull Claude Code config, memories, publishing kit, dev.to key and git identity from an older install
 galaxy-book-go/
-  README.md                   research: keyboard triage, Linux state of the art, boot tricks, sources
-  DEBIAN.md                   Debian 13 on this unit: why it didn't boot, the DTB boot fix, keyboard-as-tablet fix, recovery
-  SID.md                      trixie -> sid: holds, initramfs hook, off-machine backup, recovery
-  GRUB214.md                  GRUB 2.14 tested by chainloading it from 2.12 (packages stay held), boot-time PASS/FAIL check
-  ACPI.md                     Samsung's ACPI tables: dumping them via a UEFI-shell one-time boot, virtual-pin -> GPIO map
-  FIRMWARE.md                 Samsung firmware from the Windows DriverStore: tested staging, one-time GRUB test, Wi-Fi boot race, ADSP memory
-  AUDIT-2026-10-11.md         drivers / firmware / hardware / system-tools audit of the Debian install
-  scripts/README.md           pointer: the scripts, systemd units and initramfs hook moved to xbill9/kernel_vibe_coding, arm/galaxy-book-go/
-  efi-shell/                  startup.nsh: ACPI dump from the UEFI shell
+  README.md                   pointer: the notes, scripts and logs moved to xbill9/kernel_vibe_coding, arm/galaxy-book-go/
+  *.md, scripts/README.md     one pointer per note that was here, so old links still land on the new location
   backups/                    pre-fix GRUB config and ESP
-  win11-stick/                Win11 ARM installer stick: load.cmd (drvload order), winpeshl.ini, autounattend.xml, update script
 ```
 
 Kernels and initramfs images inside `backups/` are not committed (see `.gitignore`); they are in the tarball and are reproducible from Debian packages.

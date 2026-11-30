@@ -1,2 +1,0 @@
-# i2c-1 (884000.i2c, DSDT I2C2), booted 2026-11-27 12:44 with the right port empty, nothing plugged in yet, read at 13:11
-# i2ctransfer -y 1 w1@0x10 0x00 r32: "Error: Sending messages failed: No such device or address" for every offset; i2cdetect -y -r 1 finds no device
