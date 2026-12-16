@@ -83,6 +83,10 @@ Newest last. Times are local (EDT).
 
 - 12:47: **Hostname changed `debian` → `yoga630`** with `hostnamectl set-hostname yoga630`. The `127.0.1.1` line in `/etc/hosts` was updated to match (otherwise `sudo` stalls resolving the old name). Already-open shells keep the old prompt until a new login. Not yet checked across a reboot.
 
+## 2026-12-16
+
+- 13:54: kernel cleanup, keeping two official and two custom kernels. Kept 7.3.9 and 7.3.8 (Debian), plus 7.4.0-rc5-00100 (the menu default) and 7.4.0-rc7-00014 (the newest). Removed 12 older 7.4.0-rc builds (kernel, initramfs, modules, dtb copies, `.old` files), purged linux-image-6.12.111 and the leftover package configs, and dropped the stale 6.12/7.2/7.3.4–7.3.7 dtbs from `/boot/c630boot`. `42_c630_fallback` set non-executable: its 6.12 kernels are gone (`chmod +x` brings it back). `c630.cfg` and `grub.cfg` regenerated; both pass `grub-script-check`, and every file `c630.cfg` references exists.
+
 ## Next
 
 - GRUB test: record the 2.14-4 control result (expected: black at handover; hold power 10 s to get back). Then `sudo c630-menu --once c630-grubtest-2.14-5` and boot a `verbose debug` entry from its menu. Afterwards delete `/boot/efi/EFI/grubtest/` and rerun `c630-menu`.
