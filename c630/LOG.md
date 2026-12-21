@@ -87,6 +87,10 @@ Newest last. Times are local (EDT).
 
 - 13:54: kernel cleanup, keeping two official and two custom kernels. Kept 7.3.9 and 7.3.8 (Debian), plus 7.4.0-rc5-00100 (the menu default) and 7.4.0-rc7-00014 (the newest). Removed 12 older 7.4.0-rc builds (kernel, initramfs, modules, dtb copies, `.old` files), purged linux-image-6.12.111 and the leftover package configs, and dropped the stale 6.12/7.2/7.3.4–7.3.7 dtbs from `/boot/c630boot`. `42_c630_fallback` set non-executable: its 6.12 kernels are gone (`chmod +x` brings it back). `c630.cfg` and `grub.cfg` regenerated; both pass `grub-script-check`, and every file `c630.cfg` references exists.
 
+## 2026-12-20
+
+- 19:30: **YouTube silent; Chrome on PipeWire's "Dummy Output".** Card present and UCM parses, but PipeWire offered only Off/Pro Audio: every playback PCM `hw_params` returned EINVAL. The ADSP had been rejecting `SLIMBUS_0_RX`/`SLIMBUS_1_RX` port starts (`AFE enable for port 0x4000/0x4002 failed -22`, DSP error 0x18) since 2026-12-19 21:51, several hours before the 05:08 s2idle suspend, so suspend is not the trigger. 448 such errors in the ring. Restarting the ADSP alone (`remoteproc0` stop/start) did not help: the codec kept its stale ports (`wcd934x-codec: SLIM_RX0..3 PORT is busy`). Fix, no reboot: stop the PipeWire units and sockets, `echo sound > /sys/bus/platform/drivers/msm-snd-sdm845/unbind`, then `bind`, then start PipeWire. The Speaker sink and Mic source came back, a test tone played with no new kernel errors. Audible confirmation from the user pending. Root cause of the first DSP failure unknown.
+
 ## Next
 
 - GRUB test: record the 2.14-4 control result (expected: black at handover; hold power 10 s to get back). Then `sudo c630-menu --once c630-grubtest-2.14-5` and boot a `verbose debug` entry from its menu. Afterwards delete `/boot/efi/EFI/grubtest/` and rerun `c630-menu`.
